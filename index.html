@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Valentine 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffd6e8, #ffc2d1);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 { color: #e91e63; margin-bottom: 10px; }
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      margin: 8px 0 16px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .yes { background: #ff4d88; color: white; }
+    .no { background: #ccc; }
+    #question { font-size: 18px; color: #444; margin: 16px 0; }
+    #message {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #d81b60;
+      display: none;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Create Your Valentine ❤️</h1>
+
+    <input id="theirName" placeholder="Wife's name (e.g. Deepu)" />
+    <input id="yourName" placeholder="Your name (e.g. Vivek)" />
+
+    <div id="question">Will you be my Valentine?</div>
+
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onclick="runAway()">No 😅</button>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function sayYes() {
+      const their = document.getElementById("theirName").value || "My Love";
+      const you = document.getElementById("yourName").value || "Your Husband";
+      const msg = `Yay!! I knew you’d say yes 💖<br><br>
+                   ${their}, you mean everything to me.<br>
+                   Love always,<br><b>${you}</b><br><br>
+                   Now come here and give me a hug 🤗`;
+      const el = document.getElementById("message");
+      el.innerHTML = msg;
+      el.style.display = "block";
+    }
+
+    function runAway() {
+      const btn = document.getElementById("noBtn");
+      btn.style.position = "relative";
+      btn.style.left = Math.floor(Math.random() * 160 - 80) + "px";
+      btn.style.top = Math.floor(Math.random() * 80 - 40) + "px";
+    }
+  </script>
+</body>
+</html>
